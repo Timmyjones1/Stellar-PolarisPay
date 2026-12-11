@@ -13,7 +13,7 @@ repository = "https://github.com/Timmyjones1/Stellar-PolarisPay"
 rust-version = "1.78"
 
 [workspace.dependencies]
-soroban-sdk = "21.0.0"
+soroban-sdk = "22.0.11"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
