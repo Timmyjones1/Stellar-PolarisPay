@@ -99,12 +99,22 @@ export default function DashboardPage() {
   useEffect(() => {
     const fetchBackendEscrows = async () => {
       try {
-        const res = await fetch(`${STELLAR_CONFIG.backendUrl}/api/v1/escrows`);
-        if (res.ok) {
+        // The API caps each page, so keep requesting until every escrow is loaded
+        const loaded: EscrowItem[] = [];
+        let total = 0;
+        do {
+          const res = await fetch(
+            `${STELLAR_CONFIG.backendUrl}/api/v1/escrows?offset=${loaded.length}`
+          );
+          if (!res.ok) break;
           const json = await res.json();
-          if (json.data && json.data.length > 0) {
-            setEscrows(json.data);
-          }
+          if (!json.data || json.data.length === 0) break;
+          loaded.push(...json.data);
+          total = json.total;
+        } while (loaded.length < total);
+
+        if (loaded.length > 0) {
+          setEscrows(loaded);
         }
       } catch {
         // Fallback to initial mock data if backend server is not running locally

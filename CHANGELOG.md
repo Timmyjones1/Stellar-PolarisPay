@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Backend application state with real uptime and indexer health metrics.
 - Input validation and shared JSON error responses in the backend.
 - Web client input validation and shared formatting utilities.
+- `GET /api/v1/escrows/:id/dispute` endpoint, plus status, party, and role
+  filters with `limit`/`offset` pagination on `GET /api/v1/escrows`.
 
 ### Changed
 

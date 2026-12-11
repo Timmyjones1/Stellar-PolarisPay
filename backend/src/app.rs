@@ -12,6 +12,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/metrics", get(health::metrics))
         .route("/api/v1/escrows", get(escrows::list_escrows))
         .route("/api/v1/escrows/:id", get(escrows::get_escrow))
+        .route("/api/v1/escrows/:id/dispute", get(escrows::get_dispute))
         .route(
             "/api/v1/escrows/:id/milestones",
             get(milestones::list_milestones),
