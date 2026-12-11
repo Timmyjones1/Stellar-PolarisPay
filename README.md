@@ -53,8 +53,9 @@ All token transfers use `soroban_sdk::token::Client` (SEP-41 Stellar Asset Contr
 | :--- | :--- |
 | `GET /health` | Service status, version, uptime, and indexer ledger/event counters. |
 | `GET /metrics` | Prometheus metrics (`polaris_escrows_total`, `polaris_disputes_total`, `polaris_events_processed_total`, `polaris_latest_indexed_ledger`, `polaris_uptime_seconds`). |
-| `GET /api/v1/escrows` | List cached escrows ordered by ID. |
+| `GET /api/v1/escrows` | List cached escrows ordered by ID. Optional filters: `status=active\|disputed\|completed\|refunded`, `party=G...`, `role=client\|contractor\|arbiter` (requires `party`). Paginate with `limit` (default and max `100`) and `offset`. |
 | `GET /api/v1/escrows/:id` | Fetch a single escrow by ID. |
+| `GET /api/v1/escrows/:id/dispute` | Fetch the dispute recorded for an escrow. |
 | `GET /api/v1/escrows/:id/milestones` | List milestones for an escrow. |
 | `GET /api/v1/anchors/quote` | Indicative fiat off-ramp quote (`?source_asset=USDC&dest_currency=NGN\|BRL\|KES\|EUR&amount=500`). |
 
