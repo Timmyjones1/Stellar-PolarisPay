@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: Review PR dependency changes
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
 
